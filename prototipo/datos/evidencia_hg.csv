@@ -1,0 +1,7 @@
+id,comunidad,pueblo,cuenca,tipo,hg_max,unidad,n_muestras,anio,fuente,lat,lon,precision,nota
+EV-01,Eyiyoquibo,Ese Ejja,Beni,cabello,8.1,mg/kg,47,2026,Mongabay Latam / CINCIA (base de datos 2026),-14.410,-67.550,aprox. ~5 km,"Hasta 4 veces la referencia de la OMS (2 mg/kg). Municipio San Buenaventura"
+EV-02,Buena Vista,Tacana,Beni,cabello,,mg/kg,103,2026,Mongabay Latam / CINCIA (base de datos 2026),-14.440,-67.540,municipio ~25 km,"Mercurio detectado; el artículo no da el valor. Municipio San Buenaventura, ubicación = cabecera municipal"
+EV-03,Carmen Soledad,Tacana,Beni,cabello,,mg/kg,45,2026,Mongabay Latam / CINCIA (base de datos 2026),-14.441,-67.528,municipio ~25 km,"Mercurio detectado; el artículo no da el valor. Municipio Rurrenabaque, ubicación = cabecera municipal"
+EV-04,Puerto Yumani,Tacana,Beni,cabello,8,mg/kg,,2026,Mongabay Latam / CINCIA (base de datos 2026),-14.441,-67.528,municipio ~40 km,"Casi 4 veces la referencia de la OMS (valor aproximado). Tramo de 41 km del Beni; ubicación = Rurrenabaque"
+EV-05,Rurrenabaque (mercado),,Beni,pescado,,mg/kg,,2025,UMSA/WCS 2025 (J. Food Compos. Anal.) y Mongabay 2026,-14.441,-67.528,ciudad,"Peces carnívoros con más mercurio que los herbívoros"
+EV-06,Coata (Puno · Perú),Aymara,Titicaca,orina,,,55,2020,Actualidad Ambiental (SPDA) 2020,-15.570,-69.950,distrito ~10 km,"De 55 personas examinadas, 32 con arsénico y 2 con arsénico y mercurio en la orina; el río Coata desemboca en el lago Titicaca, como el Ramis que baja de Ananea"

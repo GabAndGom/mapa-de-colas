@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa de Colas · Bolivia</title>
+<meta name="description" content="Inventario y priorización de colas mineras con posible mercurio en zonas piloto de La Paz, Bolivia. Detección con Sentinel-2 y calculadora de prioridad y valor.">
+<meta name="theme-color" content="#0f1722">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8860b'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EHg%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#mapa" aria-label="Mapa de Colas, inicio">
+    <span class="marca-ico" aria-hidden="true">Hg</span>
+    <span class="marca-txt">Mapa de Colas</span>
+  </a>
+  <div class="zona-wrap">
+    <label for="zona-sel" class="zona-lbl">Zona piloto</label>
+    <select id="zona-sel" aria-describedby="zona-ayuda"></select>
+    <span id="zona-ayuda" class="sr">Cambia la zona que se muestra en el mapa, el ranking, la calculadora y el método</span>
+  </div>
+  <nav aria-label="Secciones">
+    <ul class="pestanas">
+      <li><a href="#mapa" data-vista="mapa">Mapa</a></li>
+      <li><a href="#ranking" data-vista="ranking">Ranking</a></li>
+      <li><a href="#calculadora" data-vista="calculadora">Calculadora</a></li>
+      <li><a href="#metodo" data-vista="metodo">Método</a></li>
+    </ul>
+  </nav>
+  <span class="chip">Gold for Good Hackathon 2026</span>
+</header>
+
+<main id="principal" tabindex="-1">
+
+  <!-- ===================== MAPA ===================== -->
+  <section id="v-mapa" class="vista vista-mapa" aria-labelledby="t-mapa">
+    <h1 id="t-mapa" class="sr">Mapa de sitios con colas mineras</h1>
+    <div id="mapa" role="region" aria-label="Mapa interactivo. Para recorrer los sitios con teclado usa la lista «Muestrear primero» o la sección Ranking."></div>
+
+    <aside id="panel-inv" class="panel panel-inv" aria-labelledby="t-inv">
+      <div class="panel-cab">
+        <div>
+          <h2 id="t-inv" class="p-titulo">Inventario</h2>
+          <p class="p-sub" id="sub-imagen">Cargando datos…</p>
+        </div>
+        <button class="btn-icono" id="plegar-inv" aria-expanded="true" aria-controls="cuerpo-inv" title="Plegar panel">
+          <span aria-hidden="true">▾</span><span class="sr">Plegar o desplegar el panel</span>
+        </button>
+      </div>
+      <div id="cuerpo-inv" class="panel-cuerpo">
+        <section id="alerta-lluvia" class="alerta-lluvia" aria-live="polite" hidden></section>
+        <h3 class="sec">Resumen</h3>
+        <dl class="stats">
+          <div class="stat"><dt>sitios detectados</dt><dd id="k-sitios">–</dd></div>
+          <div class="stat"><dt>hectáreas removidas</dt><dd id="k-ha">–</dd></div>
+          <div class="stat stat-alta"><dt>prioridad alta</dt><dd id="k-alta">–</dd></div>
+          <div class="stat stat-oro"><dt>minas conocidas detectadas</dt><dd id="k-minas">–</dd></div>
+          <div class="stat stat-alta"><dt>focos probables de mercurio</dt><dd id="k-focos">–</dd></div>
+          <div class="stat"><dt>comunidades a ≤ 3 km de un sitio alto</dt><dd id="k-com">–</dd></div>
+        </dl>
+
+        <h3 class="sec" id="t-filtro">Filtrar</h3>
+        <fieldset class="niveles" aria-labelledby="t-filtro">
+          <legend class="sr">Prioridad a mostrar</legend>
+          <label class="nivel-chk"><input type="checkbox" name="nivel" value="Alta" checked><span><i class="sw sw-alta" aria-hidden="true"></i>Alta</span></label>
+          <label class="nivel-chk"><input type="checkbox" name="nivel" value="Media" checked><span><i class="sw sw-media" aria-hidden="true"></i>Media</span></label>
+          <label class="nivel-chk"><input type="checkbox" name="nivel" value="Baja" checked><span><i class="sw sw-baja" aria-hidden="true"></i>Baja</span></label>
+        </fieldset>
+        <label class="lbl" for="area-min">Área mínima: <output id="area-min-v" for="area-min">0</output> ha</label>
+        <input type="range" id="area-min" min="0" max="10" step="0.5" value="0">
+        <div class="campo-historia">
+          <label class="lbl" for="f-historia">Historia minera (MapBiomas)</label>
+          <select id="f-historia"><option value="">Todas</option></select>
+          <p class="nota">Pasivo probable: minado antes de 2019 y sin actividad nueva. Reexplotación: cola vieja con actividad nueva.</p>
+          <label class="nivel-chk" style="margin-top:8px"><input type="checkbox" id="f-focos"><span>Solo focos probables de mercurio</span></label>
+        </div>
+
+        <h3 class="sec">Muestrear primero</h3>
+        <ol id="top5" class="top5"></ol>
+
+        <p class="nota">El satélite <b>no ve mercurio</b>: detecta suelo removido, colas y pozas turbias. El color y la etiqueta indican la prioridad de muestreo.</p>
+      </div>
+    </aside>
+
+    <aside id="ficha" class="panel panel-ficha" hidden aria-live="polite" aria-labelledby="ficha-titulo"></aside>
+  </section>
+
+  <!-- ===================== RANKING ===================== -->
+  <section id="v-ranking" class="vista pagina" aria-labelledby="t-ranking" hidden>
+    <div class="pag-cab">
+      <div>
+        <h1 id="t-ranking">¿Dónde muestrear primero? · <span class="zona-nombre"></span></h1>
+        <p>Sitios ordenados por prioridad. Usa «Ver» para abrir un sitio en el mapa. Cambia de zona arriba.</p>
+      </div>
+      <button class="btn btn-oro" id="descargar">Descargar inventario (CSV)</button>
+    </div>
+    <div class="tarjeta">
+      <div class="tabla-herr">
+        <div class="campo">
+          <label for="buscar">Buscar sitio o comunidad</label>
+          <input type="search" id="buscar" placeholder="Ej.: Suches">
+        </div>
+        <div class="campo">
+          <label for="f-nivel">Prioridad</label>
+          <select id="f-nivel">
+            <option value="">Todas</option><option>Alta</option><option>Media</option><option>Baja</option>
+          </select>
+        </div>
+        <p class="nota" id="conteo" aria-live="polite"></p>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla" id="tabla">
+          <caption class="sr">Inventario de sitios ordenado por prioridad</caption>
+          <thead><tr>
+            <th scope="col" data-col="ranking" aria-sort="ascending"><button>#</button></th>
+            <th scope="col" data-col="nombre"><button>Sitio</button></th>
+            <th scope="col" data-col="puntaje"><button>Prioridad</button></th>
+            <th scope="col" data-col="area_m2" class="num"><button>Área (ha)</button></th>
+            <th scope="col" data-col="dist_rio_m" class="num"><button>Río (m)</button></th>
+            <th scope="col" data-col="comunidad_cercana"><button>Comunidad</button></th>
+            <th scope="col" data-col="dist_comunidad_m" class="num"><button>A comunidad (m)</button></th>
+            <th scope="col" data-col="n_pozas_turbias" class="num"><button>Pozas turbias</button></th>
+            <th scope="col" data-col="hg_publicado" class="num"><button>Hg publicado (mg/kg)</button></th>
+            <th scope="col"><span class="sr">Acción</span></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="paginas" aria-label="Páginas de la tabla">
+        <button class="btn" id="pag-ant">← Anterior</button>
+        <span id="pag-info" aria-live="polite"></span>
+        <button class="btn" id="pag-sig">Siguiente →</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== CALCULADORA ===================== -->
+  <section id="v-calculadora" class="vista pagina" aria-labelledby="t-calc" hidden>
+    <div class="pag-cab">
+      <div>
+        <h1 id="t-calc">Calculadora de prioridad y valor</h1>
+        <p>Ingresa los datos de una cola, o carga un sitio del inventario, y obtén su prioridad de muestreo y lo que guarda.</p>
+      </div>
+    </div>
+    <div class="calc">
+      <form class="tarjeta calc-form" id="form-calc" onsubmit="return false">
+        <h2 class="tarjeta-t">Datos de la cola</h2>
+        <div class="campo">
+          <label for="c-sitio">Cargar un sitio del inventario</label>
+          <select id="c-sitio"><option value="">— Ingresar a mano —</option></select>
+        </div>
+
+        <fieldset>
+          <legend class="grupo">Riesgo</legend>
+          <div class="rejilla">
+            <div class="campo"><label for="c-hg">Mercurio medido (mg/kg)</label><input id="c-hg" type="number" min="0" step="any" inputmode="decimal" placeholder="sin dato"></div>
+            <div class="campo"><label for="c-matriz">Tipo de muestra</label>
+              <select id="c-matriz"><option value="cola">Cola</option><option value="sedimento">Sedimento</option><option value="suelo">Suelo</option></select></div>
+            <div class="campo"><label for="c-area">Área del sitio (m²)</label><input id="c-area" type="number" min="1" value="10000" inputmode="numeric"></div>
+            <div class="campo"><label for="c-pend">Pendiente (°)</label><input id="c-pend" type="number" min="0" max="60" step="0.5" value="5" inputmode="decimal"></div>
+            <div class="campo"><label for="c-rio">Distancia al río (m)</label><input id="c-rio" type="number" min="0" value="200" inputmode="numeric"></div>
+            <div class="campo"><label for="c-com">Distancia a la comunidad (m)</label><input id="c-com" type="number" min="0" value="1000" inputmode="numeric"></div>
+            <div class="campo"><label for="c-hist">Historia minera (MapBiomas)</label><select id="c-hist"><option value="">Sin dato</option><option>Reexplotación</option><option>Pasivo probable</option><option>Nueva</option><option>Sin minería en MapBiomas</option></select></div>
+            <div class="campo"><label for="c-ev">Gente o peces con Hg río abajo (km)</label><input id="c-ev" type="number" min="0" placeholder="sin dato" inputmode="numeric"></div>
+          </div>
+          <p class="nota">Sin dato de mercurio = incertidumbre, que también suma prioridad: hay que ir a medir. Mercurio medido sobre el umbral rojo = Alta.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend class="grupo">Valor de la cola</legend>
+          <div class="rejilla">
+            <div class="campo"><label for="v-area">Área de la cola (m²)</label><input id="v-area" type="number" min="1" value="1000" inputmode="numeric"></div>
+            <div class="campo"><label for="v-esp">Altura promedio (m)</label><input id="v-esp" type="number" min="0.1" step="0.5" value="2" inputmode="decimal"></div>
+            <div class="campo"><label for="v-ley">Oro que queda (g/t)</label><input id="v-ley" type="number" min="0" step="0.5" value="5" inputmode="decimal"></div>
+            <div class="campo"><label for="v-hg">Mercurio en la cola (mg/kg)</label><input id="v-hg" type="number" min="0" value="232" inputmode="decimal"></div>
+            <div class="campo"><label for="v-dens">Densidad (t/m³)</label><input id="v-dens" type="number" min="1" step="0.1" value="1.6" inputmode="decimal"></div>
+            <div class="campo"><label for="v-precio">Precio del oro (USD/onza)</label><input id="v-precio" type="number" min="0" step="50" value="4000" inputmode="numeric"></div>
+          </div>
+          <label class="lbl" for="v-rec">Oro que se puede recuperar: <output id="v-rec-v" for="v-rec">50</output> %</label>
+          <input id="v-rec" type="range" min="0" max="100" step="5" value="50">
+          <p class="nota">Referencia Apolobamba (Villegas et al. 2012): oro 1,75–10,35 g/t · mercurio 149–1.027 mg/kg. <b>Actualiza el precio del oro al del día.</b></p>
+        </fieldset>
+
+        <details class="pesos">
+          <summary>Ajustar pesos de la prioridad</summary>
+          <div class="rejilla" id="pesos"></div>
+          <button type="button" class="btn" id="pesos-reset">Volver a los pesos originales</button>
+          <p class="nota">Pesos provisionales, en revisión con mentores.</p>
+        </details>
+      </form>
+
+      <div class="calc-res">
+        <section class="tarjeta" aria-labelledby="t-prio">
+          <h2 class="tarjeta-t" id="t-prio">Prioridad de muestreo</h2>
+          <div id="res-prio" aria-live="polite"></div>
+        </section>
+        <section class="tarjeta" aria-labelledby="t-valor">
+          <h2 class="tarjeta-t" id="t-valor">Lo que guarda la cola</h2>
+          <div id="res-valor" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MÉTODO ===================== -->
+  <section id="v-metodo" class="vista pagina" aria-labelledby="t-metodo" hidden>
+    <div class="pag-cab">
+      <div>
+        <h1 id="t-metodo">Método</h1>
+        <p>Del satélite al laboratorio: gastar en análisis solo donde vale la pena.</p>
+      </div>
+    </div>
+    <div class="metodo">
+      <section class="tarjeta" aria-labelledby="t-como">
+        <h2 class="tarjeta-t" id="t-como">Cómo funciona</h2>
+        <ol class="pasos" id="pasos"></ol>
+      </section>
+      <div>
+        <section class="tarjeta" aria-labelledby="t-val">
+          <h2 class="tarjeta-t" id="t-val">Validación</h2>
+          <div class="val" id="val-bloques"></div>
+          <p class="nota">Las ubicaciones de los papers son aproximadas; el equipo las está afinando.</p>
+        </section>
+        <section class="tarjeta" aria-labelledby="t-fuentes">
+          <h2 class="tarjeta-t" id="t-fuentes">Fuentes</h2>
+          <ul class="fuentes" id="fuentes"></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="calculadora.js"></script>
+<script src="lluvia.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

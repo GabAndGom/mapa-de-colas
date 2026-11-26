@@ -1,0 +1,281 @@
+{
+  "pesos": {
+    "mercurio": 0.25,
+    "tamano": 0.15,
+    "rio": 0.15,
+    "comunidad": 0.2,
+    "pendiente": 0.05,
+    "historia": 0.1,
+    "evidencia": 0.1
+  },
+  "hg_umbral": {
+    "sedimento": {
+      "verde": 0.17,
+      "rojo": 0.486
+    },
+    "suelo": {
+      "verde": 0.3,
+      "rojo": 23
+    },
+    "cola": {
+      "verde": 0.3,
+      "rojo": 23
+    },
+    "vegetacion": {
+      "verde": 0.1,
+      "rojo": 1
+    }
+  },
+  "historia": {
+    "Reexplotación": 1,
+    "Pasivo probable": 0.7,
+    "Nueva": 0.6,
+    "Sin minería en MapBiomas": 0.4
+  },
+  "limites": {
+    "media": 50,
+    "alta": 65
+  },
+  "colores": {
+    "Baja": "#4575b4",
+    "Media": "#f6a04d",
+    "Alta": "#c62f2f"
+  },
+  "zonas": [
+    {
+      "id": "apolobamba",
+      "nombre": "Apolobamba",
+      "sub": "Suches · Pelechuco · Hilo Hilo · Sunchully",
+      "paisaje": "Puna altoandina (4.000–5.000 m)",
+      "bbox": {
+        "xmin": -69.36,
+        "ymin": -15.05,
+        "xmax": -68.92,
+        "ymax": -14.68
+      },
+      "imagen_actual": {
+        "fecha": "2026-10-17",
+        "fecha_min": "2026-10-17",
+        "n_fechas": 1,
+        "id": "S2B_19LDD_20261017_0_L2A"
+      },
+      "imagen_base": {
+        "fecha": "2019-09-29",
+        "fecha_min": "2019-09-29",
+        "n_fechas": 1,
+        "id": "S2A_19LDD_20190929_1_L2A"
+      },
+      "bounds_actual": {
+        "xmin": -69.36061498,
+        "xmax": -68.91272665,
+        "ymin": -15.04627047,
+        "ymax": -14.67981638
+      },
+      "bounds_base": {
+        "xmin": -69.36061498,
+        "xmax": -68.91272665,
+        "ymin": -15.04627047,
+        "ymax": -14.67981638
+      },
+      "tiene_amw": false,
+      "requiere_cambio": true,
+      "pend_max": 15,
+      "filtro_cauce": false,
+      "cuenca": {},
+      "playas_descartadas": {},
+      "tiene_lluvia": true,
+      "resumen": {
+        "sitios": 280,
+        "ha": 1874,
+        "alta": 19,
+        "focos": 7,
+        "comunidades_cerca_alta": 6
+      },
+      "mapbiomas": {
+        "n_sitios": 280,
+        "mb_mineria_ha": 2225.2,
+        "mb_en_sitios_ha": 1763.6,
+        "coinciden": 41,
+        "estados": {
+          "Nueva": 6,
+          "Pasivo probable": 34,
+          "Reexplotación": 1,
+          "Sin minería en MapBiomas": 239
+        }
+      },
+      "validacion": {
+        "minas_detectadas": 8,
+        "minas_total": 11,
+        "lit_detectadas": 17,
+        "lit_total": 17,
+        "amw": {
+          "amw_ha": 0,
+          "nota": "AMW no detecta minería en esta zona (o está fuera de su cobertura)"
+        }
+      }
+    },
+    {
+      "id": "guanay",
+      "nombre": "Guanay – Tipuani",
+      "sub": "Guanay · Tipuani · Mapiri · Teoponte",
+      "paisaje": "Yungas con bosque (400–2.500 m)",
+      "bbox": {
+        "xmin": -68.25,
+        "ymin": -15.62,
+        "xmax": -67.8,
+        "ymax": -15.28
+      },
+      "imagen_actual": {
+        "fecha": "2026-10-02",
+        "fecha_min": "2026-08-08",
+        "n_fechas": 3,
+        "id": "S2C_19LEC_20261002_0_L2A S2C_19LED_20261002_0_L2A S2C_19LFD_20261002_0_L2A S2B_19LEC_20260828_0_L2A S2B_19LFC_20260828_0_L2A S2B_19LED_20260828_0_L2A S2B_19LFD_20260828_0_L2A S2B_19LEC_20260808_0_L2A S2B_19LFC_20260808_0_L2A S2B_19LED_20260808_0_L2A S2B_19LFD_20260808_1_L2A"
+      },
+      "imagen_base": {
+        "fecha": "2019-09-24",
+        "fecha_min": "2019-09-24",
+        "n_fechas": 1,
+        "id": "S2B_19LEC_20190924_1_L2A S2B_19LFC_20190924_1_L2A S2B_19LED_20190924_1_L2A S2B_19LFD_20190924_1_L2A"
+      },
+      "bounds_actual": {
+        "xmin": -68.25127339,
+        "xmax": -67.80863354,
+        "ymin": -15.64015397,
+        "ymax": -15.27799409
+      },
+      "bounds_base": {
+        "xmin": -68.25127339,
+        "xmax": -67.80863354,
+        "ymin": -15.64015397,
+        "ymax": -15.27799409
+      },
+      "tiene_amw": true,
+      "requiere_cambio": false,
+      "pend_max": 15,
+      "filtro_cauce": true,
+      "cuenca": "Beni",
+      "playas_descartadas": {
+        "n": 86,
+        "ha": 89
+      },
+      "tiene_lluvia": true,
+      "resumen": {
+        "sitios": 240,
+        "ha": 1344,
+        "alta": 81,
+        "focos": 39,
+        "comunidades_cerca_alta": 36
+      },
+      "mapbiomas": {
+        "n_sitios": 240,
+        "mb_mineria_ha": 4210.7,
+        "mb_en_sitios_ha": 1776.3,
+        "coinciden": 92,
+        "estados": {
+          "Nueva": 47,
+          "Pasivo probable": 35,
+          "Reexplotación": 10,
+          "Sin minería en MapBiomas": 148
+        }
+      },
+      "validacion": {
+        "minas_detectadas": 16,
+        "minas_total": 33,
+        "amw": {
+          "amw_ha": 14744,
+          "nuestro_ha": 1344,
+          "comun_ha": 1198,
+          "pct_amw_cubierto": 8,
+          "pct_nuestro_en_amw": 89,
+          "parches_amw": 60,
+          "parches_amw_detectados": 42,
+          "fuente": "Amazon Mining Watch, acumulado 2018–2025 T4",
+          "pct_amw_pelado_valle": 14,
+          "pct_pelado_valle_detectado": 51
+        }
+      }
+    },
+    {
+      "id": "kaka",
+      "nombre": "Teoponte – río Kaka",
+      "sub": "Mayaya · río Kaka hasta la entrada al Beni",
+      "paisaje": "Llanura y pie de monte amazónico (300–800 m)",
+      "bbox": {
+        "xmin": -67.8,
+        "ymin": -15.55,
+        "xmax": -67.45,
+        "ymax": -15.2
+      },
+      "imagen_actual": {
+        "fecha": "2026-09-09",
+        "fecha_min": "2026-09-09",
+        "n_fechas": 1,
+        "id": "S2C_19LFC_20260909_0_L2A S2C_19LFD_20260909_0_L2A"
+      },
+      "imagen_base": {
+        "fecha": "2019-08-22",
+        "fecha_min": "2019-08-22",
+        "n_fechas": 1,
+        "id": "S2B_19LFC_20190822_1_L2A S2B_19LFD_20190822_1_L2A"
+      },
+      "bounds_actual": {
+        "xmin": -67.80201487,
+        "xmax": -67.44746084,
+        "ymin": -15.55244195,
+        "ymax": -15.19788792
+      },
+      "bounds_base": {
+        "xmin": -67.80201487,
+        "xmax": -67.44746084,
+        "ymin": -15.55244195,
+        "ymax": -15.19788792
+      },
+      "tiene_amw": true,
+      "requiere_cambio": false,
+      "pend_max": 15,
+      "filtro_cauce": true,
+      "cuenca": "Beni",
+      "playas_descartadas": {
+        "n": 78,
+        "ha": 78
+      },
+      "tiene_lluvia": true,
+      "resumen": {
+        "sitios": 172,
+        "ha": 865,
+        "alta": 83,
+        "focos": 62,
+        "comunidades_cerca_alta": 26
+      },
+      "mapbiomas": {
+        "n_sitios": 172,
+        "mb_mineria_ha": 2514.5,
+        "mb_en_sitios_ha": 1073.9,
+        "coinciden": 83,
+        "estados": {
+          "Nueva": 80,
+          "Reexplotación": 3,
+          "Sin minería en MapBiomas": 89
+        }
+      },
+      "validacion": {
+        "minas_detectadas": 7,
+        "minas_total": 14,
+        "amw": {
+          "amw_ha": 6669,
+          "nuestro_ha": 865,
+          "comun_ha": 629,
+          "pct_amw_cubierto": 9,
+          "pct_nuestro_en_amw": 73,
+          "parches_amw": 9,
+          "parches_amw_detectados": 6,
+          "fuente": "Amazon Mining Watch, acumulado 2018–2025 T4",
+          "pct_amw_pelado_valle": 22,
+          "pct_pelado_valle_detectado": 40
+        }
+      }
+    }
+  ],
+  "cauce_buffer_m": 40,
+  "generado": "2026-11-26 16:13"
+}

@@ -1,0 +1,28 @@
+id,paper,zona,sitio,matriz,hg_mg_kg,au_g_t,as_mg_kg,lat,lon,precision,nota
+AC-01,Acosta 2011,Sunchullí-Viscachani,Río Sunchullí aguas arriba de descarga,sedimento,4.14,,,-14.997,-68.997,zona ~5 km,Sediment 1 Tabla 1
+AC-02,Acosta 2011,Sunchullí-Viscachani,Río Sunchullí aguas abajo de descarga,sedimento,102,,,-14.997,-68.997,zona ~5 km,Sediment 2 Tabla 1; valor más alto del estudio
+AC-03,Acosta 2011,Sunchullí-Viscachani,Laguna Sunchullí,sedimento,12.3,,,-14.997,-68.997,zona ~5 km,Sediment 3 Tabla 1 (5 km NO de la operación)
+AC-04,Acosta 2011,Sunchullí-Viscachani,Laguna Sunchullí,sedimento,4.14,,,-14.997,-68.997,zona ~5 km,Sediment 5 Tabla 1
+AC-05,Acosta 2011,Sunchullí-Viscachani,Laguna Viscachani,sedimento,11.7,,,-14.997,-68.997,zona ~5 km,Sediment 6 Tabla 1
+AC-06,Acosta 2011,Sunchullí-Viscachani,Laguna Viscachani,sedimento,23.7,,,-14.997,-68.997,zona ~5 km,Sediment 7 Tabla 1
+AC-07,Acosta 2011,Sunchullí-Viscachani,Suelo junto a la operación minera,suelo,203,,,-14.997,-68.997,zona ~5 km,Soil 1 Tabla 1
+AC-08,Acosta 2011,Sunchullí-Viscachani,Residuo minero (pila 5x6 m y 2 m de alto),cola,3.45,,,-14.997,-68.997,zona ~5 km,M2 Tabla 1; M1 saturó el equipo (no medido)
+AC-09,Acosta 2011,Sunchullí-Viscachani,Planta Aciachne sp. en operación,vegetacion,1.84,,,-14.997,-68.997,zona ~5 km,Tabla 1
+AC-10,Acosta 2011,Katantika,Laguna Katantika,sedimento,2.24,,,-14.809,-69.225,zona ~5 km,Sediment 1 Tabla 2
+AC-11,Acosta 2011,Katantika,Río Pelechuco aguas abajo de descarga,sedimento,8.55,,,-14.809,-69.225,zona ~5 km,Sediment 5 Tabla 2
+AC-12,Acosta 2011,Katantika,Río Pelechuco aguas abajo de descarga,sedimento,6.85,,,-14.809,-69.225,zona ~5 km,Sediment 6 Tabla 2
+AC-13,Acosta 2011,Katantika,Área minera,sedimento,31.8,,,-14.809,-69.225,zona ~5 km,Sediment 7 Tabla 2
+AC-14,Acosta 2011,Katantika,Residuo minero (pilas 3x4 m y 1 m de alto),cola,17.23,,,-14.809,-69.225,zona ~5 km,Residual 1 Tabla 2
+AC-15,Acosta 2011,Sural,Laguna Sural,sedimento,0.23,,,,,sin ubicar,Sediment 2 Tabla 3; ubicar (NO de Apolobamba)
+VI-01,Villegas 2012,Viscachani,Cola Viscachani,cola,210,,22,-15.0119,-68.9803,localidad ~3 km (mapa del póster),P3 Tabla 2; coordenada aproximada de la localidad georreferenciada del mapa del póster (base Josué v0.4)
+VI-02,Villegas 2012,Flor de Mayo,Cola Flor de Mayo,cola,255,,18540,-15.0431,-68.981,localidad ~3 km (mapa del póster),Q1' Tabla 2; coordenada aproximada de la localidad georreferenciada del mapa del póster (base Josué v0.4)
+VI-03,Villegas 2012,Flor de Mayo,Cola Flor de Mayo,cola,149,,4388,-15.0431,-68.981,localidad ~3 km (mapa del póster),Q4 Tabla 2; coordenada aproximada de la localidad georreferenciada del mapa del póster (base Josué v0.4)
+VI-04,Villegas 2012,Chojlaya,Cola Chojlaya,cola,232,,456,,,sin ubicar,R4 Tabla 2; Pb 3.27 %
+VI-05,Villegas 2012,Chojlaya,Cola Chojlaya,cola,1027,,1000,,,sin ubicar,R5 Tabla 2; Pb 2.26 %
+VI-06,Villegas 2012,Cabecera Tuichi,Cola cabecera Tuichi,cola,75,1.75,1790,,,sin ubicar,M1 Tabla 1
+VI-07,Villegas 2012,Cabecera Mapiri,Cola cabecera Mapiri,cola,122,8.40,20,,,sin ubicar,M2 Tabla 1
+VI-08,Villegas 2012,Cabecera Mapiri,Cola cabecera Mapiri,cola,364,9.88,13462,,,sin ubicar,M3 Tabla 1
+VI-09,Villegas 2012,Mapiri bajo,Cola Mapiri bajo,cola,2,0.02,28,,,sin ubicar,M5 Tabla 1
+VI-10,Villegas 2012,Mapiri bajo,Cola Mapiri bajo,cola,,4.56,,,,sin ubicar,M6 Tabla 1
+VI-11,Villegas 2012,Mapiri bajo,Cola Mapiri bajo,cola,,7.50,,,,sin ubicar,M7 Tabla 1
+VI-12,Villegas 2012,Mapiri bajo,Cola Mapiri bajo,cola,,10.35,,,,sin ubicar,M8 Tabla 1
