@@ -1,0 +1,19 @@
+{
+"type": "FeatureCollection",
+"name": "comunidades",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "osm_id": "2671365254", "name": "Ananea", "place": "village" }, "geometry": { "type": "Point", "coordinates": [ -69.5352298, -14.6784404 ] } },
+{ "type": "Feature", "properties": { "osm_id": "2990173703", "name": "San Pedro de Cruce", "place": "hamlet" }, "geometry": { "type": "Point", "coordinates": [ -69.6880754, -14.5125786 ] } },
+{ "type": "Feature", "properties": { "osm_id": "3098386923", "name": "La Rinconada", "place": "village" }, "geometry": { "type": "Point", "coordinates": [ -69.446877, -14.6341618 ] } },
+{ "type": "Feature", "properties": { "osm_id": "3157040202", "name": "Trapiche", "place": "village" }, "geometry": { "type": "Point", "coordinates": [ -69.4134687, -14.7581955 ] } },
+{ "type": "Feature", "properties": { "osm_id": "3639835532", "name": "Collpacucho", "place": "hamlet" }, "geometry": { "type": "Point", "coordinates": [ -69.6881154, -14.5054078 ] } },
+{ "type": "Feature", "properties": { "osm_id": "5772496142", "name": "Pampablanca", "place": "hamlet" }, "geometry": { "type": "Point", "coordinates": [ -69.456704, -14.6846048 ] } },
+{ "type": "Feature", "properties": { "osm_id": "5772500202", "name": "Pampilla", "place": "hamlet" }, "geometry": { "type": "Point", "coordinates": [ -69.5704949, -14.6669982 ] } },
+{ "type": "Feature", "properties": { "osm_id": "5772502768", "name": "Oriental", "place": "village" }, "geometry": { "type": "Point", "coordinates": [ -69.6296917, -14.5744238 ] } },
+{ "type": "Feature", "properties": { "osm_id": "5772503636", "name": "Ancocala", "place": "village" }, "geometry": { "type": "Point", "coordinates": [ -69.6017773, -14.5525087 ] } },
+{ "type": "Feature", "properties": { "osm_id": "5772561863", "name": "Queopampa", "place": "hamlet" }, "geometry": { "type": "Point", "coordinates": [ -69.5335941, -14.557564 ] } },
+{ "type": "Feature", "properties": { "osm_id": "11298952760", "name": "Untuca", "place": "village" }, "geometry": { "type": "Point", "coordinates": [ -69.3856251, -14.5430335 ] } },
+{ "type": "Feature", "properties": { "osm_id": "11299217492", "name": "Pokera", "place": "hamlet" }, "geometry": { "type": "Point", "coordinates": [ -69.4278136, -14.6424585 ] } }
+]
+}

@@ -58,6 +58,16 @@
    "n_sitios": 172,
    "mb_mineria_ha": 2514.5,
    "mb_en_sitios_ha": 1073.9
+  },
+  "ananea": {
+   "n_sitios": 227,
+   "mb_mineria_ha": 7159.6,
+   "mb_en_sitios_ha": null,
+   "asset": "projects/mapbiomas-public/assets/peru/collection3/mapbiomas_peru_collection3_integration_v1 (años cada 5)",
+   "anios": [
+    1985,
+    2024
+   ]
   }
  }
 }

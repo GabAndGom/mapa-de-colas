@@ -274,8 +274,76 @@
           "pct_pelado_valle_detectado": 40
         }
       }
+    },
+    {
+      "id": "ananea",
+      "nombre": "Perú · Ananea – La Rinconada",
+      "sub": "Puno · cuenca del Ramis, que desemboca en el lago Titicaca (como el Coata)",
+      "paisaje": "Puna altoandina con glaciares (4.300–5.200 m)",
+      "bbox": {
+        "xmin": -69.7,
+        "ymin": -14.85,
+        "xmax": -69.37,
+        "ymax": -14.5
+      },
+      "imagen_actual": {
+        "fecha": "2026-08-08",
+        "fecha_min": "2026-08-08",
+        "n_fechas": 1,
+        "id": "S2B_19LDD_20260808_0_L2A S2B_19LDE_20260808_1_L2A"
+      },
+      "imagen_base": {
+        "fecha": "2019-07-11",
+        "fecha_min": "2019-07-11",
+        "n_fechas": 1,
+        "id": "S2A_19LDD_20190711_1_L2A S2A_19LDE_20190711_0_L2A"
+      },
+      "bounds_actual": {
+        "xmin": -69.70112418,
+        "xmax": -69.3592402,
+        "ymin": -14.84099013,
+        "ymax": -14.49910615
+      },
+      "bounds_base": {
+        "xmin": -69.70112418,
+        "xmax": -69.3592402,
+        "ymin": -14.84099013,
+        "ymax": -14.49910615
+      },
+      "tiene_amw": false,
+      "requiere_cambio": true,
+      "pend_max": 15,
+      "filtro_cauce": false,
+      "cuenca": "Titicaca",
+      "playas_descartadas": {},
+      "tiene_lluvia": true,
+      "resumen": {
+        "sitios": 227,
+        "ha": 2636,
+        "alta": 6,
+        "focos": 11,
+        "comunidades_cerca_alta": 4
+      },
+      "mapbiomas": {
+        "n_sitios": 227,
+        "mb_mineria_ha": 7159.6,
+        "mb_en_sitios_ha": {},
+        "asset": "projects/mapbiomas-public/assets/peru/collection3/mapbiomas_peru_collection3_integration_v1 (años cada 5)",
+        "anios": [1985, 2024],
+        "coinciden": 94,
+        "estados": {
+          "Nueva": 21,
+          "Pasivo probable": 42,
+          "Reexplotación": 31,
+          "Sin minería en MapBiomas": 133
+        }
+      },
+      "validacion": {
+        "minas_detectadas": 9,
+        "minas_total": 9
+      }
     }
   ],
   "cauce_buffer_m": 40,
-  "generado": "2026-11-26 16:13"
+  "generado": "2026-11-26 20:07"
 }

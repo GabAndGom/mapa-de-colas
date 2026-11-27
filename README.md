@@ -32,7 +32,7 @@ En el norte de La Paz hay cientos de minas de oro. Sus colas sueltan mercurio du
 
 Además: 68 comunidades a menos de 3 km de un sitio de prioridad alta, 69 pasivos probables y 14 colas reexplotadas.
 
-**Piloto en Perú (Ananea – La Rinconada, Puno):** se agrega en la misma herramienta. Está en la cuenca del río Ramis, que desemboca en el lago Titicaca como el río Coata.
+**Piloto en Perú (Ananea – La Rinconada, Puno):** 227 sitios y 2.636 ha, 6 de prioridad alta y 11 focos probables. Detecta las 9 minas mapeadas en OpenStreetMap y MapBiomas Perú confirma minería en 94 sitios (42 pasivos, 31 reexplotaciones y 21 nuevos). Está en la cuenca del río Ramis, que desemboca en el lago Titicaca, igual que el río Coata, donde en 2020 se encontró arsénico y mercurio en la orina de la población (Actualidad Ambiental).
 
 ## Validación
 - **Amazon Mining Watch:** el 89 % (Guanay) y el 73 % (Kaka) de lo detectado coincide con su minería.

@@ -428,8 +428,9 @@ function pintarMetodo() {
   }
   const mb = ZC.mapbiomas;
   if (mb) {
-    bloques.push([`${mb.coinciden}/${mb.n_sitios}`, "de nuestros sitios MapBiomas Bolivia los marca como minería en algún año de 1985 a 2025"]);
-    bloques.push([`${fmt(100 * mb.mb_en_sitios_ha / mb.mb_mineria_ha)} %`, `del área minera de MapBiomas 2025 en la zona (${fmt(mb.mb_mineria_ha)} ha) cae en nuestros sitios`]);
+    bloques.push([`${mb.coinciden}/${mb.n_sitios}`, "de nuestros sitios MapBiomas los marca como minería en algún año desde 1985"]);
+    if (typeof mb.mb_en_sitios_ha === "number")
+      bloques.push([`${fmt(100 * mb.mb_en_sitios_ha / mb.mb_mineria_ha)} %`, `del área minera de MapBiomas en la zona (${fmt(mb.mb_mineria_ha)} ha) cae en nuestros sitios`]);
   }
   $("#val-bloques").innerHTML = bloques.map(([n, t]) => `<div><p class="big">${n}</p><p class="nota">${t}</p></div>`).join("");
   $("#fuentes").innerHTML = [

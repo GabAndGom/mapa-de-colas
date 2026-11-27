@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "comunidades",
+"features": [
+{ "type": "Feature", "properties": { "name": "Ananea" }, "geometry": { "type": "Point", "coordinates": [ -69.53523, -14.67844 ] } },
+{ "type": "Feature", "properties": { "name": "San Pedro de Cruce" }, "geometry": { "type": "Point", "coordinates": [ -69.68808, -14.51258 ] } },
+{ "type": "Feature", "properties": { "name": "La Rinconada" }, "geometry": { "type": "Point", "coordinates": [ -69.44688, -14.63416 ] } },
+{ "type": "Feature", "properties": { "name": "Trapiche" }, "geometry": { "type": "Point", "coordinates": [ -69.41347, -14.7582 ] } },
+{ "type": "Feature", "properties": { "name": "Collpacucho" }, "geometry": { "type": "Point", "coordinates": [ -69.68812, -14.50541 ] } },
+{ "type": "Feature", "properties": { "name": "Pampablanca" }, "geometry": { "type": "Point", "coordinates": [ -69.4567, -14.6846 ] } },
+{ "type": "Feature", "properties": { "name": "Pampilla" }, "geometry": { "type": "Point", "coordinates": [ -69.57049, -14.667 ] } },
+{ "type": "Feature", "properties": { "name": "Oriental" }, "geometry": { "type": "Point", "coordinates": [ -69.62969, -14.57442 ] } },
+{ "type": "Feature", "properties": { "name": "Ancocala" }, "geometry": { "type": "Point", "coordinates": [ -69.60178, -14.55251 ] } },
+{ "type": "Feature", "properties": { "name": "Queopampa" }, "geometry": { "type": "Point", "coordinates": [ -69.53359, -14.55756 ] } },
+{ "type": "Feature", "properties": { "name": "Untuca" }, "geometry": { "type": "Point", "coordinates": [ -69.38563, -14.54303 ] } },
+{ "type": "Feature", "properties": { "name": "Pokera" }, "geometry": { "type": "Point", "coordinates": [ -69.42781, -14.64246 ] } }
+]
+}

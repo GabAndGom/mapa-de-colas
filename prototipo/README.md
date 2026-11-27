@@ -1,4 +1,4 @@
-# Prototipo: Mapa de Colas (guía técnica)
+# Prototipo: Mapa de Colas (Apolobamba y Guanay–Tipuani)
 
 Inventario y priorización de colas mineras con posible mercurio (subdesafío 4.2).
 **El satélite no ve mercurio:** detecta suelo removido, colas y pozas turbias, y la calculadora dice **dónde muestrear primero** y **cuánto oro y mercurio guarda una cola**.
@@ -7,10 +7,9 @@ Inventario y priorización de colas mineras con posible mercurio (subdesafío 4.
 | Zona | Paisaje | Por qué |
 |---|---|---|
 | `apolobamba` · Suches, Pelechuco, Hilo Hilo, Sunchully | Puna altoandina (4.000–5.000 m) | Datos de mercurio medidos (Acosta 2011, Villegas 2012). Fuera de la cobertura de Amazon Mining Watch |
-| `guanay` · Guanay, Tipuani, Mapiri, Teoponte | Yungas con bosque (400–2.500 m) | Principal zona de cooperativas auríferas de La Paz. Validación con Amazon Mining Watch |
-| `kaka` · Teoponte, Mayaya, río Kaka | Pie de monte amazónico (300–800 m) | Minería que llega al río Beni; comunidades con mercurio medido río abajo |
-| `ananea` · Ananea, La Rinconada (Puno, Perú) | Puna con glaciares (4.300–5.200 m) | Piloto en Perú: cuenca del Ramis, que desemboca en el lago Titicaca como el río Coata |
+| `guanay` · Guanay, Tipuani, Mapiri, Teoponte | Yungas con bosque (400–2.500 m) | Principal zona de cooperativas auríferas de La Paz. Validación externa con Amazon Mining Watch |
 
+Dos paisajes muy distintos con el mismo método: así se muestra que se replica.
 Las zonas se definen en `R/00_config.R` (agregar una zona = agregar su caja y correr los scripts).
 
 ## App pública (versión web)
@@ -30,7 +29,12 @@ npx wrangler deploy --assets prototipo/web --name mapa-colas --compatibility-dat
 
 Accesibilidad: colores aptos para daltonismo (rojo, naranja y azul, distinguibles también por claridad), prioridad indicada además con texto, símbolo y tipo de borde, todo usable con teclado (lista «Muestrear primero» y Ranking), etiquetas en todos los campos, `lang="es"`, paneles plegables en celular.
 
-Paquetes de R para los scripts: `sf terra rstac osmdata dplyr png jsonlite`. Python (MapBiomas y lluvia): `earthengine-api numpy`.
+## App interna (Shiny)
+En RStudio abre `prototipo/app/app.R` y presiona **Run App**. O desde la terminal:
+```bash
+cd prototipo/app && Rscript -e 'shiny::runApp()'
+```
+Paquetes: `shiny bslib leaflet sf DT htmlwidgets` (y para los scripts: `terra rstac osmdata dplyr png`).
 
 ## Cómo regenerar los datos (desde `prototipo/`)
 Cada script usa la zona de la variable `ZONA` (por defecto `apolobamba`), por ejemplo `ZONA=guanay Rscript R/01_satelite.R`.
